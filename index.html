@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mi Casa Mexicana | Authentic Flavors</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #C0392B; /* Deep Red */
+            --secondary: #E67E22; /* Burnt Orange */
+            --accent: #F1C40F; /* Gold */
+            --dark: #1A1A1A;
+            --light: #F9F9F9;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            line-height: 1.6;
+            color: var(--dark);
+            background-color: var(--light);
+        }
+
+        /* --- Navigation --- */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(26, 26, 26, 0.95);
+            padding: 1rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            color: var(--accent);
+            font-size: 1.8rem;
+            text-decoration: none;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+
+        nav ul li {
+            margin-left: 2rem;
+        }
+
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            padding: 5px 10px;
+            display: inline-block;
+        }
+
+        /* Hover Interaction */
+        nav ul li a:hover {
+            color: var(--accent);
+            transform: translateY(-3px) scale(1.1);
+        }
+
+        /* --- Hero Section --- */
+        #home {
+            height: 100vh;
+            background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), 
+                        url(taco.jpg);
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: white;
+        }
+
+        #home h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 5rem;
+            margin-bottom: 1rem;
+            animation: fadeIn 2s ease;
+        }
+
+        .btn {
+            background: var(--primary);
+            color: white;
+            padding: 1rem 2.5rem;
+            text-decoration: none;
+            border-radius: 50px;
+            transition: 0.3s;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .btn:hover {
+            background: var(--accent);
+            color: var(--dark);
+            transform: scale(1.05);
+        }
+
+        /* --- Menu Section (3x3 Grid) --- */
+        #menu {
+            padding: 100px 10%;
+            background: #fff;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            font-family: 'Playfair Display', serif;
+        }
+
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .menu-item {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: 0.4s;
+        }
+
+        .menu-item:hover {
+            transform: translateY(-10px);
+        }
+
+        .menu-item img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+        }
+
+        .menu-info {
+            padding: 20px;
+            text-align: center;
+        }
+
+        .menu-info h3 {
+            color: var(--primary);
+            margin-bottom: 10px;
+        }
+
+        /* --- Location Section --- */
+        #location {
+            padding: 100px 10%;
+            background: #f4f4f4;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+
+        .loc-text {
+            flex: 1;
+            min-width: 300px;
+            padding: 20px;
+        }
+
+        .loc-map {
+            flex: 1;
+            min-width: 300px;
+            height: 400px;
+            background: #ddd;
+            border-radius: 15px;
+            overflow: hidden;
+        }
+
+        /* --- Gallery (The 4th Page) --- */
+        #gallery {
+            padding: 100px 10%;
+            background: var(--dark);
+            color: white;
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 15px;
+        }
+
+        .gallery-grid img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 8px;
+            filter: grayscale(40%);
+            transition: 0.5s;
+        }
+
+        .gallery-grid img:hover {
+            filter: grayscale(0%);
+            transform: scale(1.05);
+        }
+
+        footer {
+            text-align: center;
+            padding: 2rem;
+            background: #111;
+            color: #777;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @media (max-width: 768px) {
+            #home h1 { font-size: 3rem; }
+            nav ul { display: none; } /* Simplified for mobile */
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <a href="#home" class="logo">Mi Casa Mexicana</a>
+        <ul>
+            <li><a href="#home">Home</a></li>
+            <li><a href="#menu">Menu</a></li>
+            <li><a href="#gallery">Gallery</a></li>
+            <li><a href="#location">Location</a></li>
+        </ul>
+    </nav>
+
+    <section id="home">
+        <h1>Mi Casa Mexicana</h1>
+        <p style="font-size: 1.5rem; margin-bottom: 2rem;">Authentic Heart, Traditional Soul.</p>
+        <a href="#menu" class="btn">Explore Menu</a>
+    </section>
+
+    <section id="menu">
+        <h2 class="section-title">Our Specialties</h2>
+        <div class="menu-grid">
+            <div class="menu-item">
+                <img src="taco.jpg" alt="Tacos">
+                <div class="menu-info"><h3>Street Tacos Trio</h3><p>Al Pastor, Carne Asada, and Pollo.</p></div>
+            </div>
+            <div class="menu-item">
+                <img src="enchilada_verdes.jpg.webp" alt="Enchiladas">
+                <div class="menu-info"><h3>Enchiladas Verdes</h3><p>Shredded chicken with tangy tomatillo sauce.</p></div>
+            </div>
+            <div class="menu-item">
+                <img src="tableside_guac.jpg" alt="Guacamole">
+                <div class="menu-info"><h3>Tableside Guacamole</h3><p>Fresh avocados mashed with lime and cilantro.</p></div>
+            </div>
+            <div class="menu-item">
+                <img src="monsterburrito.avif" alt="Burrito">
+                <div class="menu-info"><h3>The Monster Burrito</h3><p>Packed with beans, rice, and choice of meat.</p></div>
+            </div>
+            <div class="menu-item">
+                <img src="cheesequesidilla.jpg" alt="Quesadilla">
+                <div class="menu-info"><h3>Cheesy Quesadilla</h3><p>Handmade tortillas with Oaxacan cheese.</p></div>
+            </div>
+            <div class="menu-item">
+                <img src="churros-55.jpg" alt="Churros">
+                <div class="menu-info"><h3>Cinnamon Churros</h3><p>Served with warm chocolate dipping sauce.</p></div>
+            </div>
+            <div class="menu-item">
+                <img src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=500&q=60" alt="Salad">
+                <div class="menu-info"><h3>Mexican Power Bowl</h3><p>Quinoa, black beans, corn, and avocado.</p></div>
+            </div>
+            <div class="menu-item">
+                <img src="sizzling_fajitas.jpg" alt="Fajitas">
+                <div class="menu-info"><h3>Sizzling Fajitas</h3><p>Steaming bell peppers and onions with steak.</p></div>
+            </div>
+            <div class="menu-item">
+                <img src="https://images.unsplash.com/photo-1514362545857-3bc16c4c7d1b?auto=format&fit=crop&w=500&q=60" alt="Margarita">
+                <div class="menu-info"><h3>House Margarita</h3><p>Premium tequila with fresh squeezed lime.</p></div>
+            </div>
+            <div class="menu-item">
+                <img src="chickennachos.webp" alt="Nachos">
+                <div class="menu-info"><h3>Grande Nachos</h3><p>Loaded with jalapeños and queso blanco.</p></div>
+            </div>
+            <div class="menu-item">
+                <img src="tamales.jpg" alt="Tamales">
+                <div class="menu-info"><h3>Abuela's Tamales</h3><p>Pork tamales wrapped in corn husks.</p></div>
+            </div>
+            <div class="menu-item">
+                <img src="https://images.unsplash.com/photo-1512838243191-e81e8f66f1fd?auto=format&fit=crop&w=500&q=60" alt="Fish Tacos">
+                <div class="menu-info"><h3>Baja Fish Tacos</h3><p>Crispy white fish with cabbage slaw.</p></div>
+            </div>
+        </div>
+    </section>
+
+    <section id="gallery">
+        <h2 class="section-title" style="color: white;">Our Vibe</h2>
+        <div class="gallery-grid">
+            <img src="https://images.unsplash.com/photo-1552332386-f8dd00dc2f85?auto=format&fit=crop&w=400&q=80" alt="1">
+            <img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=400&q=80" alt="2">
+            <img src="tamales.jpg" alt="3">
+            <img src="https://images.unsplash.com/photo-1534353473418-4cfa6c56fd38?auto=format&fit=crop&w=400&q=80" alt="4">
+            <img src="https://images.unsplash.com/photo-1599974579688-8dbdd335c77f?auto=format&fit=crop&w=400&q=80" alt="5">
+            <img src="cheesequesidilla.jpg" alt="6">
+            <img src="monsterburrito.avif" alt="7">
+            <img src="enchilada_verdes.jpg.webp" alt="8">
+            <img src="tableside_guac.jpg" alt="9">
+            <img src="https://images.unsplash.com/photo-1552332386-f8dd00dc2f85?auto=format&fit=crop&w=400&q=80" alt="10">
+            <img src="https://images.unsplash.com/photo-1513442542250-854d436a73f2?auto=format&fit=crop&w=400&q=80" alt="11">
+            <img src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=400&q=80" alt="12">
+            <img src="https://images.unsplash.com/photo-1536184071535-78906f7172c2?auto=format&fit=crop&w=400&q=80" alt="13">
+            <img src="chickennachos.webp" alt="14">
+            <img src="https://images.unsplash.com/photo-1582234372722-50d7ccc30ebd?auto=format&fit=crop&w=400&q=80" alt="15">
+            <img src="sizzling_fajitas.jpg" alt="16">
+        </div>
+    </section>
+
+    <section id="location">
+        <div class="loc-text">
+            <h2 class="section-title" style="text-align: left;">Visit Us</h2>
+            <p><strong>Address:</strong><br>630 West Orangewood Avenue<br>Anaheim, CA 92802</p>
+            <br>
+            <p><strong>Hours:</strong><br>Mon-Sun: 11:00 AM - 10:00 PM</p>
+            <br>
+            <p><strong>Contact:</strong><br>(555) 123-4567</p>
+        </div>
+        <div class="loc-map">
+            <iframe width="100%" height="100%" style="border:0" loading="lazy" allowfullscreen src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3316.5979204938096!2d-117.9189018!3d33.8016468!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x80dcd7e678385731%3A0xc6657c91350a454d!2s630%20W%20Orangewood%20Ave%2C%20Anaheim%2C%20CA%2092802!5e0!3m2!1sen!2sus!4v1700000000000"></iframe>
+        </div>
+    </section>
+
+    <footer>
+        <p>© 2024 Mi Casa Mexicana. All rights reserved.</p>
+    </footer>
+
+</body>
+</html>
+
